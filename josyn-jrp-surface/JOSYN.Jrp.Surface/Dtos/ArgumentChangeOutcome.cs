@@ -1,7 +1,7 @@
 namespace JOSYN.Jrp.Surface;
 
 /// <summary>
-/// The outcome of a <see cref="Commands.ChangeJobArgument"/> command — the before and after content
+/// The outcome of a <c>ChangeJobArgument</c> command — the before and after content
 /// of the argument record, returned atomically by the platform-resident Gateway.
 /// </summary>
 /// <remarks>

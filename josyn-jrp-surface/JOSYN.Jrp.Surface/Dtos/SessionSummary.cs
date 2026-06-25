@@ -1,4 +1,3 @@
-using JOSYN.Backend.Contracts;
 using JOSYN.Jap.Contract;
 
 namespace JOSYN.Jrp.Surface;
@@ -21,7 +20,7 @@ public sealed record SessionSummary
     public required string JobTypeName { get; init; }
 
     /// <summary>Current execution status.</summary>
-    public required ExecutionStatus ExecutionStatus { get; init; }
+    public required SessionStatus ExecutionStatus { get; init; }
 
     /// <summary>When the session started.</summary>
     public required DateTime Started { get; init; }

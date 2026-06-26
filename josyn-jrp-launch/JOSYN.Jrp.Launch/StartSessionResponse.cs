@@ -1,14 +1,14 @@
 namespace JOSYN.Jrp.Launch;
 
 /// <summary>
-/// Successful response to a <see cref="StartSessionRequest"/>: the allocated session GUID.
+/// Acknowledgement that a <see cref="StartSessionRequest"/> was accepted and the session launch
+/// was initiated.
 /// </summary>
 /// <remarks>
-/// The GUID is allocated by the platform-resident Gateway before the job process is spawned.
-/// It is the primary correlation handle for the session across all platform stores and logs.
+/// The response is a fire-and-forget acknowledgement: the Gateway has validated the request and
+/// handed it to <c>SessionLauncher</c>, which spawns <c>SessionBroker.exe</c> asynchronously.
+/// The session GUID is allocated by <c>SessionBroker</c> after it starts — it is not known to
+/// the Gateway at the time this response is returned. Callers who need the resulting session can
+/// query <c>GetRecentSessions</c> after a brief delay.
 /// </remarks>
-public sealed record StartSessionResponse
-{
-    /// <summary>The GUID allocated for the new session by the Gateway.</summary>
-    public required Guid SessionGuid { get; init; }
-}
+public sealed record StartSessionResponse;
